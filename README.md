@@ -33,8 +33,8 @@ repair and build?
 
 | World | Folder | In a sentence |
 |---|---|---|
-| **WEF** | [wef/](wef/README.md) | A town where nobody owns anything: everything is rented or on subscription, as in the 2016 World Economic Forum essay. Only housing firms own homes. |
-| **RTR** (Right to Repair) | [rtr/](rtr/README.md) | The same town, except that people may also rent or buy, build a home or an appliance of their own, keep it up themselves, and let homes to others. |
+| **World Economic Forum (WEF)** | [wef/](wef/README.md) | A town where nobody owns anything: everything is rented or on subscription, as in the 2016 World Economic Forum essay. Only housing firms own homes. |
+| **Right to Repair (RTR)** | [rtr/](rtr/README.md) | The same town, except that people may also rent or buy, build a home or an appliance of their own, keep it up themselves, and let homes to others. |
 
 Each world has a folder of its own, and **you run a world from its folder**.
 Nobody chooses a world by setting a dial: the folder you are in is the world.
