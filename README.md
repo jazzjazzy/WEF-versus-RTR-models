@@ -2,6 +2,30 @@
 
 One town economy, run as two worlds.
 
+## Abstract
+
+**Why.** Firms are moving toward selling everything as a rental or a subscription, the
+"you will own nothing" world of a 2016 World Economic Forum essay. This project asks
+whether such a world holds together, and how it compares with one where people may own
+and repair their own things. It is a question, not a venture: the aim is a thesis
+anyone can check and rerun.
+
+**What.** One model town, written in plain Python, run as two worlds. In the WEF world
+everything a person needs is rented from a firm. In the RTR (Right to Repair) world the
+town is the same, but people may also buy or build a home, build and repair their own
+appliances, let homes to others and run side hustles. Every week of every town is
+recorded, so every figure can be traced back to a run.
+
+**What we found.** 100 towns of each world were run for up to 60 years. All 100 WEF
+towns failed, reaching nine in ten people unhappy between years 15 and 23. None of the
+100 RTR towns failed. In both worlds firms' prices only rise. Renters pay those rising
+prices, while owners pay only upkeep. The RTR towns still drift slowly the same way.
+
+**The results.** The thesis, *Owning Nothing: Two Model Towns, One Rented and One
+Owned*, and every town's charts page and town map are on
+[Google Drive](https://drive.google.com/drive/folders/1oLqdc_tVi5_4jhdvBP8aX8E1_38TXKUI)
+(see [The thesis](#the-thesis) below). Run the code to make the same towns yourself.
+
 **The question** (Jason, 12 November 2026): if companies keep moving toward
 "you will own nothing", does that world hold together, or does it collapse in on
 itself, and why? And what happens in the opposite world, where people may own,
@@ -16,11 +40,6 @@ Each world has a folder of its own, and **you run a world from its folder**.
 Nobody chooses a world by setting a dial: the folder you are in is the world.
 Each folder holds that world's page, its settings, its scripts, and what its
 runs leave behind.
-
-> **Untuned.** The build so far proves the machinery: the accounts balance, the
-> places hold together, runs repeat exactly, and every week is recorded. The
-> starting values have not been tested, and the RTR world is only part built.
-> Nothing here is a finding yet.
 
 ## Run a world
 
