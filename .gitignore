@@ -8,3 +8,6 @@ __pycache__/
 # Working notes for the build sessions: kept on the machine, not published (19 November 2026)
 CLAUDE.md
 HANDOFF.md
+
+# The thesis and its town pages: written up from the runs, kept on Google Drive (see README), not in git
+docs/thesis/
