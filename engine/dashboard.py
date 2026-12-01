@@ -11,6 +11,7 @@ import json
 import pathlib
 import sqlite3
 
+from .charthelp import help_for
 from .config import WORLD_NAMES
 
 QUARTER = 13
@@ -400,6 +401,7 @@ def _charts(shape: _Shaper, cfg: dict, places: dict | None = None) -> list[dict]
               section="map")
     for i, chart in enumerate(charts):
         chart["id"] = f"c{i}"
+        chart["help"] = help_for(chart["title"], cfg)   # the longer description behind its "?"
     return charts
 
 
@@ -616,6 +618,18 @@ button:focus-visible, svg:focus-visible { outline: 2px solid var(--series-1); ou
 .card-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
 .card-title { font-size: 15px; font-weight: 600; }
 .card-note { font-size: 13px; color: var(--text-secondary); margin: 2px 0 8px; }
+.card-title-row { display: flex; align-items: center; gap: 6px; }
+.card-help-wrap { position: relative; display: inline-flex; }
+button.card-help { width: 20px; height: 20px; padding: 0; border-radius: 50%; font-size: 12px; font-weight: 600;
+  line-height: 18px; text-align: center; color: var(--text-secondary); }
+.card-help-text { display: none; position: absolute; z-index: 20; top: 26px; left: -8px;
+  width: min(440px, calc(100vw - 48px)); max-height: 70vh; overflow-y: auto; padding: 10px 14px;
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); font-size: 13px; line-height: 1.5; font-weight: 400; }
+.card-help-text p { margin: 6px 0; }
+.card-help-head { font-weight: 600; font-size: 12.5px; color: var(--text-secondary); }
+.card-help-wrap:hover .card-help-text, .card-help-wrap:focus-within .card-help-text,
+.card-help-wrap.pinned .card-help-text { display: block; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--text-secondary);
   margin: 0 0 4px; padding: 0; list-style: none; }
 .legend li { display: flex; align-items: center; gap: 6px; }
@@ -1092,12 +1106,49 @@ __HEADER__
     else renderLine(chart, body);
   }
   function drawAll() { DATA.charts.forEach(draw); }
+  function closeHelp() {                    // a tap elsewhere, or Escape, closes a description opened by a tap
+    document.querySelectorAll(".card-help-wrap.pinned").forEach(function (w) {
+      w.classList.remove("pinned");
+      w.querySelector("button").setAttribute("aria-expanded", "false");
+    });
+  }
+  document.addEventListener("click", closeHelp);
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeHelp(); });
 
   DATA.charts.forEach(function (chart) {
     var host = chart.section === "classes" ? "classes" : chart.section === "map" ? "map" : "town";
     var card = el("figure", "card" + (chart.type === "map" ? " wide" : ""), document.getElementById(host));
     var head = el("div", "card-head", card), left = el("div", null, head);
-    el("div", "card-title", left, chart.title);
+    var titleRow = el("div", "card-title-row", left);
+    el("div", "card-title", titleRow, chart.title);
+    if (chart.help && chart.help.length) {
+      // the longer description: shown while the pointer rests on the "?", or on a tap, or with the keyboard
+      var helpWrap = el("span", "card-help-wrap", titleRow);
+      var helpBtn = el("button", "card-help", helpWrap, "?");
+      helpBtn.type = "button";
+      helpBtn.setAttribute("aria-label", "About this chart: " + chart.title);
+      helpBtn.setAttribute("aria-expanded", "false");
+      var helpBox = el("div", "card-help-text", helpWrap);
+      helpBox.id = chart.id + "-help";
+      helpBox.setAttribute("role", "tooltip");
+      helpBtn.setAttribute("aria-describedby", helpBox.id);
+      el("div", "card-help-head", helpBox, "About this chart");
+      chart.help.forEach(function (para) { el("p", null, helpBox, para); });
+      helpBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var open = helpWrap.classList.toggle("pinned");
+        helpBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      helpBox.addEventListener("click", function (ev) { ev.stopPropagation(); });
+      var place = function () {             // keep the box inside the window, whichever card it is on
+        helpBox.style.left = "";
+        var r = helpBox.getBoundingClientRect(), over = r.right - (window.innerWidth - 12);
+        if (over > 0) helpBox.style.left = (-8 - over) + "px";
+      };
+      helpWrap.addEventListener("mouseenter", place);
+      helpBtn.addEventListener("focus", place);
+      helpBtn.addEventListener("click", place);
+    }
     var toggle = el("button", null, head, "Table");
     toggle.type = "button";
     toggle.setAttribute("aria-pressed", "false");

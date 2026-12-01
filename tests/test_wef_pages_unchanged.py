@@ -1,7 +1,10 @@
 """Stage 3 of the RTR world changes what the pages show, and must not change the WEF world's pages.
 The expected pages in tests/expected/ were made by `develop` at 644c166 / e6343ee (20 November 2026),
 before stage 3. Only the code's own fingerprint, printed in the small print, may differ. From 22 November 2026
-six rules of the RTR world hold in the WEF world too (Jason); these towns hold them off, as they were made."""
+six rules of the RTR world hold in the WEF world too (Jason); these towns hold them off, as they were made.
+On 1 December 2026 the expected charts page was made again for the longer description behind each chart's
+"?" (Jason: "can you do all of the question mark descriptions for all of the dashboard HTML file"); nothing
+else on it changed. The town view is as it was."""
 
 import json
 import pathlib
