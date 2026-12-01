@@ -292,3 +292,41 @@ def test_an_rtr_runs_basket_says_it_is_what_people_pay_and_shows_the_asking_bask
     assert names == ["What people pay, as a share of the wage", "Asking prices, as a share of the wage"]
     asking, wage = _record(run_dir, "basket_asking"), _record(run_dir, "wage")
     assert basket["series"][1]["values"][0] == pytest.approx(100 * _first_quarter([a / w for a, w in zip(asking, wage)]))
+
+
+# --- the longer description behind each chart's "?" (Jason, 25/11/2026: keep the short lines, put the
+# detail behind a question mark you rest the pointer on)
+
+def _every_chart(html):
+    return [c for c in embedded(html)["charts"]]
+
+
+@pytest.mark.parametrize("which", ["built", "rtr_built"])
+def test_every_chart_has_a_longer_description_beside_its_short_line(which, request):
+    _, html = request.getfixturevalue(which)
+    for chart in _every_chart(html):
+        help_text = chart.get("help")
+        assert isinstance(help_text, list) and help_text, chart["title"]
+        assert sum(len(p) for p in help_text) > 2 * len(chart["note"]), chart["title"]
+        assert all("—" not in p for p in help_text), chart["title"]   # no long dashes
+
+
+def test_the_short_lines_stay_as_they_were(built):
+    _, html = built
+    notes = {c["title"]: c["note"] for c in embedded(html)["charts"]}
+    assert notes["Firms by need"] == "Firms alive at the end of each year."
+    assert notes["Out of work, destitute, homeless"] == "Each as a share of everyone in town."
+
+
+def test_the_page_draws_a_question_mark_that_opens_the_description(built):
+    _, html = built
+    assert 'el("button", "card-help"' in html
+    assert ".card-help-text" in html
+    assert "About this chart" in html
+
+
+def test_the_invented_needs_description_says_what_an_invented_need_is(built):
+    _, html = built
+    chart = next(c for c in embedded(html)["charts"] if c["title"] == "Firms by need")
+    text = " ".join(chart["help"])
+    assert "invented need" in text.lower() and "health" in text
