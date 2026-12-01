@@ -9,12 +9,6 @@ The opposite world to WEF, designed with Jason on 16 November 2026
 people may rent or buy, build and repair their own, everything created is open,
 new things come from people, and a side hustle can grow into a business.
 
-> **Untuned.** All three stages are built: owning (stage 1), side hustles, ideas
-> and small businesses (stage 2), and the pages and the two worlds side by side
-> (stage 3, 20 November). On 20 and 21 November Jason ruled that people are judged
-> on what they actually pay (the last section). The starting values have not been
-> tested. Nothing here is a finding yet.
-
 ## Run it
 
 Python 3.12, nothing to install. From this folder:
