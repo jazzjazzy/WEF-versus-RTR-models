@@ -98,6 +98,16 @@ were written by Claude (an AI) under his direction.
 [docs/how-this-was-built.md](docs/how-this-was-built.md) says who did what, the
 method, what was built when, and what went wrong along the way.
 
+## The thesis
+
+This code does not write the thesis. It only produces the source data: each
+run records a town week by week, and each town's charts and map are built from
+that record. Claude (an AI) wrote the thesis from those records.
+
+The thesis and all of its source material (every town's record, charts and
+map, and the paper in Word and PDF) are kept here:
+[the thesis folder on Google Drive](https://drive.google.com/drive/folders/1oLqdc_tVi5_4jhdvBP8aX8E1_38TXKUI)
+
 ## Licence
 
 MIT: see [LICENSE](LICENSE). Anyone may use, copy, change and share this, for any
