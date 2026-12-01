@@ -27,10 +27,6 @@ person's life on demand. It changes nothing in the model or the record.
 `--set map_width=0` switches the map off. That gives the stage 1 economy back,
 event for event, so the two can be compared.
 
-> **Untuned.** The build so far proves the machinery: the accounts balance, the
-> places hold together, runs repeat exactly, and every week is recorded. The
-> starting values have not been tested. Nothing here is a finding yet.
-
 ## Run it
 
 Python 3.12, nothing to install.
