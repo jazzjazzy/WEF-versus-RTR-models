@@ -21,6 +21,9 @@ towns failed, reaching nine in ten people unhappy between years 15 and 23. None 
 100 RTR towns failed. In both worlds firms' prices only rise. Renters pay those rising
 prices, while owners pay only upkeep. The RTR towns still drift slowly the same way.
 
+**When.** The 200 towns the thesis is built from were run on 23 November 2026, and the
+thesis is dated the same day.
+
 **The results.** The thesis, *Owning Nothing: Two Model Towns, One Rented and One
 Owned*, and every town's charts page and town map are on
 [Google Drive](https://drive.google.com/drive/folders/1oLqdc_tVi5_4jhdvBP8aX8E1_38TXKUI)
@@ -46,8 +49,8 @@ runs leave behind.
 
 ## See the towns online
 
-The 200 towns the thesis is built from, seeds 1 to 100 of each world, can be looked
-at in a browser. Nothing to install.
+The 200 towns the thesis is built from, seeds 1 to 100 of each world, were run on
+23 November 2026. They can be looked at in a browser, with nothing to install.
 
 | Site | What is there |
 |---|---|
