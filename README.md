@@ -24,7 +24,10 @@ prices, while owners pay only upkeep. The RTR towns still drift slowly the same 
 **The results.** The thesis, *Owning Nothing: Two Model Towns, One Rented and One
 Owned*, and every town's charts page and town map are on
 [Google Drive](https://drive.google.com/drive/folders/1oLqdc_tVi5_4jhdvBP8aX8E1_38TXKUI)
-(see [The thesis](#the-thesis) below). Run the code to make the same towns yourself.
+(see [The thesis](#the-thesis) below). All 200 towns can also be looked at online, in
+3D and as charts and maps, with nothing to install: see
+[See the towns online](#see-the-towns-online) below. Run the code to make the same
+towns yourself.
 
 **The question** (Jason, 12 November 2026): if companies keep moving toward
 "you will own nothing", does that world hold together, or does it collapse in on
@@ -40,6 +43,30 @@ Each world has a folder of its own, and **you run a world from its folder**.
 Nobody chooses a world by setting a dial: the folder you are in is the world.
 Each folder holds that world's page, its settings, its scripts, and what its
 runs leave behind.
+
+## See the towns online
+
+The 200 towns the thesis is built from, seeds 1 to 100 of each world, can be looked
+at in a browser. Nothing to install.
+
+| Site | What is there |
+|---|---|
+| **[The towns in 3D](https://wef-v-rtr.jazzjazzy.au/)** | Every town played back in three dimensions: its homes, firms and roads, and its people walking their week's round, happy or not. The front page lists all 200 towns, and beside each are its 3D view, its charts and its map. |
+| **[The thesis](https://thesis.jazzjazzy.au/)** | The paper in both versions, to read as a web page or to download as PDF or Word, and every town's charts and map. |
+
+A town is named by its world and its seed: `wef-seed50` is the WEF world's town of
+seed 50, and `rtr-seed50` is the RTR world's. To open one town directly, put its name
+in the address:
+
+| Page | Address, for `rtr-seed50` |
+|---|---|
+| The town in 3D | https://wef-v-rtr.jazzjazzy.au/town3d/engine/index.html?town=rtr-seed50 |
+| Its charts | https://thesis.jazzjazzy.au/towns/rtr-seed50/dashboard.html |
+| Its map | https://thesis.jazzjazzy.au/towns/rtr-seed50/town.html |
+
+The charts and the map are the pages this code builds from a town's record
+(`python -m engine dashboard` and `python -m engine town`, below). The 3D view is
+drawn from the same record by a separate program, which is not in this repository.
 
 ## Run a world
 
@@ -126,6 +153,10 @@ that record. Claude (an AI) wrote the thesis from those records.
 The thesis and all of its source material (every town's record, charts and
 map, and the paper in Word and PDF) are kept here:
 [the thesis folder on Google Drive](https://drive.google.com/drive/folders/1oLqdc_tVi5_4jhdvBP8aX8E1_38TXKUI)
+
+The paper can also be read online, beside every town's charts and map, at
+[thesis.jazzjazzy.au](https://thesis.jazzjazzy.au/): see
+[See the towns online](#see-the-towns-online) above.
 
 ## Licence
 
